@@ -24,6 +24,8 @@
 - A demonstração usa nome e endereço fictícios. Testes contêm nomes, e-mail e telefone claramente sintéticos. Nenhum formulário envia ou armazena esses valores.
 - O estado de Actions contém apenas execuções de QA do site e logs sem credenciais; Playwright passou 28/28 e Lighthouse gerou os relatórios mobile e desktop.
 - Nenhum arquivo de clientes, propostas, documentação comercial interna, backup, projeto irmão ou arquivo da raiz `FREELANCER` está no repositório.
+- A primeira tentativa de Playwright no domínio público encontrou um detalhe de Project Pages: os testes usavam `/` e iam para a raiz do host, que retornava 404. Os casos agora navegam relativo ao `baseURL`; critérios não foram removidos. O workflow remoto no site publicado passou 28/28 em desktop e mobile.
+- A ação manual `test_live_site` escolhe a URL pública; Lighthouse local é pulado nessa execução para evitar minutos redundantes. O fluxo de push segue testando o servidor local.
 
 ## Runner Lighthouse em CI
 
