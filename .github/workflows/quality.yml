@@ -31,6 +31,12 @@ on:
   schedule:
     - cron: "17 10 * * 1"
   workflow_dispatch:
+    inputs:
+      test_live_site:
+        description: Test the published GitHub Pages site instead of the local test server
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -44,6 +50,8 @@ jobs:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BASE_URL: ${{ inputs.test_live_site && 'https://gabrieljulio-dev.github.io/lumera-estetica/' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

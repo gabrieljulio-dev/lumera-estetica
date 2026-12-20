@@ -18,7 +18,7 @@
 
 ## Auditoria final antes de tornar público
 
-- O histórico foi reduzido a um único commit limpo, contendo exclusivamente os 20 caminhos listados abaixo e acima. Isso remove dos objetos publicados exemplos de contato antigos que não pertencem ao produto, ainda que fossem fictícios.
+- Antes da mudança de visibilidade, o histórico anterior foi substituído por um commit raiz limpo com apenas os 20 caminhos listados. Isso removeu dos objetos publicáveis exemplos de contato antigos que não pertencem ao produto, ainda que fossem fictícios. Os commits seguintes mantêm apenas código, QA e documentação desta demonstração.
 - Busca em conteúdo textual do histórico por formatos de tokens GitHub, chaves AWS, chaves privadas PEM, tokens Stripe e tokens Slack: nenhuma ocorrência.
 - Os únicos e-mails no conteúdo são marcadores de teste em `example.invalid` e o endereço de contato vazio na interface; o autor dos commits usa somente o endereço GitHub noreply baseado no ID público da conta.
 - A demonstração usa nome e endereço fictícios. Testes contêm nomes, e-mail e telefone claramente sintéticos. Nenhum formulário envia ou armazena esses valores.

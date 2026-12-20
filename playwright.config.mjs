@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.WEB_TEST_PORT || 4173);
-const baseURL = `http://127.0.0.1:${port}`;
+const requestedBaseURL = process.env.PLAYWRIGHT_BASE_URL?.trim();
+const baseURL = requestedBaseURL || `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "./tests",
@@ -24,7 +25,7 @@ export default defineConfig({
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], browserName: "chromium" } },
     { name: "mobile-chromium", use: { ...devices["Pixel 7"], browserName: "chromium" } }
   ],
-  webServer: {
+  webServer: requestedBaseURL ? undefined : {
     command: "node scripts/serve-test-site.mjs",
     url: `${baseURL}/`,
     reuseExistingServer: false,
