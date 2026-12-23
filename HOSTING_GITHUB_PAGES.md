@@ -6,12 +6,12 @@ Projeto estático compatível com Pages: `index.html` está na raiz; CSS, JavaSc
 
 **Publicado:** [https://gabrieljulio-dev.github.io/lumera-estetica/](https://gabrieljulio-dev.github.io/lumera-estetica/). GitHub Pages está construído a partir de `main / (root)`; HTTPS está forçado pela configuração do repositório. O acesso HTTP respondeu com redirecionamento 301 para HTTPS e a página HTTPS respondeu 200.
 
-## Verificações de publicação
+## Verificações de publicação — 23/12/2026
 
-- HTML, CSS, scripts, config, favicon e imagens PNG/WebP responderam 200.
-- Título e aviso “não representa uma clínica real” foram confirmados na resposta pública.
-- Playwright contra a URL publicada passou 28/28 em desktop e mobile: navegação e âncoras, menu, FAQ, responsividade, axe-core, console, validação dos dois formulários e ausência de POST/armazenamento.
-- Teste remoto: [workflow 50656529490](https://github.com/gabrieljulio-dev/lumera-estetica/actions/runs/50656529490).
+- HTTPS público respondeu 200; o build do Pages corresponde ao commit `fc5f23ea080b9e4032ab5fafdce5a7fa1176b4b0`.
+- Playwright contra a URL publicada passou **28/28** em Chromium desktop e mobile. Cobriu conteúdo e CTA do hero, navegação/âncoras, menu, FAQ, 11 larguras, formulários, estado local, axe-core e console.
+- Verificação adicional nos dois perfis confirmou 10 imagens decodificadas, Manrope e Cormorant Garamond carregadas, zero âncoras quebradas, zero violações axe, zero erros de console e zero requisições de envio. Os formulários exibiram as confirmações demonstrativas sem transmissão.
+- A suíte foi ajustada para os rótulos e o conteúdo aprovados na versão 2.1; o teste de imagem aguarda `decode()` antes de avaliar. Critérios funcionais e de acessibilidade foram preservados.
 - Os formulários continuam demonstrativos; não preencher com dados pessoais reais. Não há backend nem agendamento.
 
 ## Testar em futuras atualizações

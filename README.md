@@ -38,4 +38,6 @@ Consulte `RELATORIO_TESTES.md` para resultados observados e limitações desta e
 
 ## Publicação
 
-O GitHub Pages público existente segue na versão anterior. A reformulação desta etapa está em preparação local; não foi enviada nem publicada.
+Esta demonstração está publicada em [https://gabrieljulio-dev.github.io/lumera-estetica/](https://gabrieljulio-dev.github.io/lumera-estetica/), com HTTPS forçado pelo GitHub Pages. O conteúdo da versão Luméra 2.1 corresponde ao checkpoint `fc5f23ea080b9e4032ab5fafdce5a7fa1176b4b0`.
+
+Em produção, a suíte Playwright passou 28/28 em Chromium desktop e mobile; o teste também confirma que os dois formulários continuam locais. Consulte `HOSTING_GITHUB_PAGES.md` para a verificação detalhada e o comando de regressão.

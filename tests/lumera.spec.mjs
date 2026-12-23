@@ -8,11 +8,11 @@ const axeSource = require.resolve("axe-core/axe.min.js");
 const captureDir = resolve(process.cwd(), "artifacts/captures");
 const widths = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560];
 
-test("desktop hero states the offer and CTA reaches the evaluation form", async ({ page }) => {
+test("hero explains facial and body care and CTA reaches the evaluation form", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator(".hero .eyebrow")).toContainText("ESTÉTICA FACIAL");
-  await expect(page.locator(".hero-lead")).toContainText("depilação a laser");
+  await expect(page.locator(".hero-lead")).toContainText(/tratamentos faciais e corporais/i);
   await expect(page.getByRole("link", { name: /agende sua avaliação/i }).first()).toHaveAttribute("href", "#agendamento");
   await page.getByRole("link", { name: /agende sua avaliação/i }).first().click();
   await expect(page.locator("#booking-form")).toBeInViewport();
@@ -39,7 +39,9 @@ test("responsive layout has no horizontal overflow at every requested width and 
     await page.evaluate(() => document.fonts.ready.then(() => true));
     const metrics = await page.evaluate(() => ({ viewport: window.innerWidth, content: document.documentElement.scrollWidth }));
     expect(metrics.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(metrics.viewport + 1);
-    const heroImage = await page.locator(".hero-visual img").evaluate((image) => ({ width: image.naturalWidth, height: image.naturalHeight, complete: image.complete }));
+    const hero = page.locator(".hero-visual img");
+    await hero.evaluate((image) => image.decode());
+    const heroImage = await hero.evaluate((image) => ({ width: image.naturalWidth, height: image.naturalHeight, complete: image.complete }));
     expect(heroImage.complete, `hero image not loaded at ${width}px`).toBe(true);
     expect(heroImage.width).toBeGreaterThan(0);
     if (width === 390) await page.screenshot({ path: resolve(captureDir, `lumera-mobile-390-${testInfo.project.name}.png`), fullPage: true });
@@ -65,7 +67,7 @@ test("mobile menu toggles by tap, link and Escape", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
   await page.getByRole("button", { name: "Abrir menu" }).click();
-  await page.locator("#site-nav").getByRole("link", { name: "Serviços" }).click();
+  await page.locator("#site-nav").getByRole("link", { name: "Tratamentos" }).click();
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
 });
 
@@ -97,7 +99,7 @@ test("booking form validates required fields, phone and past dates without sendi
   const outgoingMethods = [];
   page.on("request", (request) => { if (!["GET", "HEAD"].includes(request.method())) outgoingMethods.push(request.method()); });
   await page.goto("./");
-  const submitBooking = page.getByRole("button", { name: /enviar pedido demonstrativo/i });
+  const submitBooking = page.getByRole("button", { name: /simular pedido de avaliação/i });
   await submitBooking.click();
   await expect(page.locator("#service-error")).toHaveText("Selecione um serviço.");
   await expect(page.locator("#booking-service")).toBeFocused();
@@ -108,14 +110,14 @@ test("booking form validates required fields, phone and past dates without sendi
   await page.locator("#booking-phone").fill("123");
   await page.locator("#booking-date").fill("2020-01-01");
   await page.locator("#booking-time").selectOption({ label: "Sem preferência" });
-  await page.getByRole("button", { name: /enviar pedido demonstrativo/i }).click();
+  await page.getByRole("button", { name: /simular pedido de avaliação/i }).click();
   await expect(page.locator("#phone-error")).toContainText("DDD");
   await expect(page.locator("#date-error")).toContainText("hoje");
   const today = new Date();
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   await page.locator("#booking-phone").fill("11999999999");
   await page.locator("#booking-date").fill(today.toISOString().slice(0, 10));
-  await page.getByRole("button", { name: /enviar pedido demonstrativo/i }).click();
+  await page.getByRole("button", { name: /simular pedido de avaliação/i }).click();
   await expect(page.locator("#booking-status")).toContainText("não foram enviados nem armazenados");
   await expect(page.locator("#booking-status")).toContainText("Nenhum agendamento foi realizado");
   expect(outgoingMethods).toEqual([]);
@@ -125,15 +127,15 @@ test("contact form validates and confirms locally without network transmission",
   const outgoingMethods = [];
   page.on("request", (request) => { if (!["GET", "HEAD"].includes(request.method())) outgoingMethods.push(request.method()); });
   await page.goto("./");
-  await page.getByRole("button", { name: /enviar mensagem demonstrativa/i }).click();
+  await page.getByRole("button", { name: /simular envio/i }).click();
   await expect(page.locator("#contact-name-error")).toHaveText("Informe seu nome.");
   await page.locator("#contact-name").fill('<img src=x onerror="window.__testXss=1">');
   await page.locator("#contact-email").fill("endereco-invalido");
   await page.locator("#contact-message").fill(`Mensagem de teste ${"x".repeat(5000)}`);
-  await page.getByRole("button", { name: /enviar mensagem demonstrativa/i }).click();
+  await page.getByRole("button", { name: /simular envio/i }).click();
   await expect(page.locator("#contact-email-error")).toContainText("válido");
   await page.locator("#contact-email").fill("teste@example.invalid");
-  await page.getByRole("button", { name: /enviar mensagem demonstrativa/i }).click();
+  await page.getByRole("button", { name: /simular envio/i }).click();
   await expect(page.locator("#contact-status")).toContainText("não foi enviada nem armazenada");
   await expect(page.locator('img[src="x"]')).toHaveCount(0);
   expect(outgoingMethods).toEqual([]);
