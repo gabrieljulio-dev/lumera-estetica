@@ -7,7 +7,7 @@ Landing page conceitual para uma clínica fictícia. O projeto não representa u
 - `index.html`, `styles.css`, `app.js`: página e interações.
 - `config.js`: serviços, FAQ, horários, endereço e contato demonstrativos.
 - `assets/brand/`, `assets/fonts/`: identidade SVG/PNG e tipografia local com licenças.
-- `assets/*.webp`: fotografia otimizada em variantes responsivas.
+- `assets/*.webp`: fotografias responsivas; a imagem principal oferece o tamanho intermediário de 768 px e os cartões têm variantes compactas.
 - `IDENTIDADE_VISUAL.md`, `MATERIAIS_COMERCIAIS.md`: guia visual e pacote comercial.
 - `PROGRESSO.md`, `RELATORIO_TESTES.md`, `ENTREGA_FINAL.md`: andamento e evidências.
 
@@ -16,6 +16,8 @@ Landing page conceitual para uma clínica fictícia. O projeto não representa u
 Abra `index.html` em Chrome ou sirva a pasta por HTTP local. Atualize `config.js` para serviços, FAQs e dados de contato aprovados; substitua as imagens apenas quando houver licença/autorização; edite o conteúdo e metadados em `index.html`. Não use informações pessoais reais nos formulários demonstrativos.
 
 Os dois formulários validam no navegador, interceptam o envio e mostram uma confirmação fictícia. Nenhum dado é transmitido ou armazenado. Para integrar agenda, CRM ou endpoint, primeiro defina o destino, segurança, retenção, consentimento e custo; depois implemente uma integração real autorizada e teste novamente.
+
+Os SVGs são as fontes da identidade. Os PNGs foram exportados deles em alta resolução e incluem transparência nas versões horizontais e nos monogramas.
 
 ## Tecnologias
 

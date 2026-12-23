@@ -15,7 +15,7 @@
     const figure = make("figure", "service-image");
     const image = make("img");
     image.src = `assets/${service.image}-640.webp`;
-    image.srcset = `assets/${service.image}-640.webp 640w, assets/${service.image}-1280.webp 1280w`;
+    image.srcset = `assets/${service.image}-420.webp 420w, assets/${service.image}-640.webp 640w, assets/${service.image}-1280.webp 1280w`;
     image.sizes = "(max-width: 420px) calc(100vw - 40px), (max-width: 760px) 50vw, (max-width: 1200px) 33vw, 380px";
     image.alt = service.alt;
     image.width = 1280;
