@@ -1,31 +1,39 @@
-# Luméra Estética — demonstração fictícia
+# Luméra Estética — demonstração de portfólio
 
-Landing page estática de portfólio para uma clínica fictícia de estética. **Não representa um negócio real.** Endereço, horários e contatos são demonstrativos. Formulários não enviam nem armazenam dados e não realizam agendamentos.
+Landing page conceitual para uma clínica fictícia. O projeto não representa uma clínica real e não faz atendimento, envio de mensagens ou agendamentos.
 
-Esta pasta é o repositório independente pretendido `gabrieljulio-dev/lumera-estetica`. Ela não contém a pasta `FREELANCER`, clientes, propostas, documentos internos ou backups.
+## Estrutura
 
-## Testes
+- `index.html`, `styles.css`, `app.js`: página e interações.
+- `config.js`: serviços, FAQ, horários, endereço e contato demonstrativos.
+- `assets/brand/`, `assets/fonts/`: identidade SVG/PNG e tipografia local com licenças.
+- `assets/*.webp`: fotografia otimizada em variantes responsivas.
+- `IDENTIDADE_VISUAL.md`, `MATERIAIS_COMERCIAIS.md`: guia visual e pacote comercial.
+- `PROGRESSO.md`, `RELATORIO_TESTES.md`, `ENTREGA_FINAL.md`: andamento e evidências.
 
-Em alterações de site, assets ou testes, GitHub Actions executará os 28 testes Playwright nos projetos Chromium desktop e mobile. Os cenários incluem responsividade, navegação, formulários, interações, axe-core e console. Para reduzir consumo, Lighthouse desktop/mobile executa semanalmente e ao iniciar o workflow manualmente.
+## Executar e personalizar
 
-Para executar localmente:
+Abra `index.html` em Chrome ou sirva a pasta por HTTP local. Atualize `config.js` para serviços, FAQs e dados de contato aprovados; substitua as imagens apenas quando houver licença/autorização; edite o conteúdo e metadados em `index.html`. Não use informações pessoais reais nos formulários demonstrativos.
+
+Os dois formulários validam no navegador, interceptam o envio e mostram uma confirmação fictícia. Nenhum dado é transmitido ou armazenado. Para integrar agenda, CRM ou endpoint, primeiro defina o destino, segurança, retenção, consentimento e custo; depois implemente uma integração real autorizada e teste novamente.
+
+## Tecnologias
+
+HTML5 semântico, CSS moderno, JavaScript nativo, Playwright Test, Chromium, axe-core e Lighthouse. Não há framework, build ou dependências de runtime no site.
+
+## Verificações locais
+
+No diretório do workspace Freelancer, `TESTAR_WEB.cmd` roda verificações do projeto, Playwright e Lighthouse. Para verificações rápidas do projeto:
 
 ```powershell
-npm ci
-npx playwright install chromium
-npm run test:browser
+node --check PROJETOS_DEMONSTRATIVOS/01_LUMERA_ESTETICA/app.js
+node --check PROJETOS_DEMONSTRATIVOS/01_LUMERA_ESTETICA/config.js
+node PROJETOS_DEMONSTRATIVOS/01_LUMERA_ESTETICA/scripts/verify-static.mjs
+node PROJETOS_DEMONSTRATIVOS/01_LUMERA_ESTETICA/scripts/test-behavior.mjs
 ```
 
-Para Lighthouse:
+Consulte `RELATORIO_TESTES.md` para resultados observados e limitações desta etapa.
 
-```powershell
-npm run test:lighthouse
-```
+## Publicação
 
-O runner grava relatório separado e manifesto por modo, inclusive erro/motivo se mobile ou desktop falhar. Artefatos não são versionados.
-
-## GitHub Pages
-
-Os arquivos estáticos na raiz são compatíveis com Project Pages em `https://gabrieljulio-dev.github.io/lumera-estetica/`; referências a CSS, scripts e imagens são relativas. Google Fonts são carregadas por HTTPS. O footer e os formulários deixam o caráter fictício explícito.
-
-**Publicação ainda desativada.** GitHub Pages no plano Free exige repositório público; quando habilitado, o site será público. Veja `HOSTING_GITHUB_PAGES.md`. O workflow atual não publica o site.
+O GitHub Pages público existente segue na versão anterior. A reformulação desta etapa está em preparação local; não foi enviada nem publicada.

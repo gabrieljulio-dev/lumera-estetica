@@ -12,18 +12,29 @@
   const serviceSelect = document.querySelector("#booking-service");
   config.services.forEach((service) => {
     const card = make("article", "service-card");
-    const icon = make("span", "service-icon", service.icon);
-    icon.setAttribute("aria-hidden", "true");
-    const number = make("span", "service-number", service.number);
+    const figure = make("figure", "service-image");
+    const image = make("img");
+    image.src = `assets/${service.image}-640.webp`;
+    image.srcset = `assets/${service.image}-640.webp 640w, assets/${service.image}-1280.webp 1280w`;
+    image.sizes = "(max-width: 420px) calc(100vw - 40px), (max-width: 760px) 50vw, (max-width: 1200px) 33vw, 380px";
+    image.alt = service.alt;
+    image.width = 1280;
+    image.height = 854;
+    image.loading = "lazy";
+    image.decoding = "async";
+    figure.append(image);
+    const meta = make("div", "service-meta");
+    meta.append(make("span", "", "TRATAMENTO"), make("span", "", service.number));
     const title = make("h3", "", service.title);
     const description = make("p", "", service.description);
     const details = make("a", "", "Saiba mais");
     details.href = "#agendamento";
     details.setAttribute("aria-label", `Saiba mais sobre ${service.title}`);
+    details.addEventListener("click", () => { serviceSelect.value = service.title; });
     const arrow = make("span", "", "↗");
     arrow.setAttribute("aria-hidden", "true");
     details.append(" ", arrow);
-    card.append(icon, number, title, description, details);
+    card.append(figure, meta, title, description, details);
     serviceGrid.append(card);
 
     const option = make("option", "", service.title);
@@ -67,13 +78,13 @@
   const nav = document.querySelector(".site-nav");
   const closeMenu = () => {
     menu.setAttribute("aria-expanded", "false");
-    menu.querySelector(".sr-only").textContent = "Abrir menu";
+    menu.setAttribute("aria-label", "Abrir menu");
     nav.classList.remove("is-open");
   };
   menu.addEventListener("click", () => {
     const open = menu.getAttribute("aria-expanded") !== "true";
     menu.setAttribute("aria-expanded", String(open));
-    menu.querySelector(".sr-only").textContent = open ? "Fechar menu" : "Abrir menu";
+    menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     nav.classList.toggle("is-open", open);
   });
   nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
@@ -96,6 +107,17 @@
     input.setAttribute("aria-invalid", "true");
     fieldError(id, message);
   };
+  const clearFieldError = (input) => {
+    if (!input.hasAttribute("aria-invalid")) return;
+    input.removeAttribute("aria-invalid");
+    const errorId = input.getAttribute("aria-describedby");
+    const error = errorId ? document.getElementById(errorId) : null;
+    if (error) error.textContent = "";
+  };
+  document.querySelectorAll("#booking-form input, #booking-form select, #contact-form input, #contact-form textarea").forEach((input) => {
+    input.addEventListener("input", () => clearFieldError(input));
+    input.addEventListener("change", () => clearFieldError(input));
+  });
 
   document.querySelector("#booking-form").addEventListener("submit", (event) => {
     event.preventDefault();

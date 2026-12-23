@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 96" role="img" aria-labelledby="title">
+  <title id="title">Luméra Estética e Bem-Estar</title>
+  <circle cx="48" cy="48" r="43" fill="none" stroke="#59634F" stroke-width="1.2"/>
+  <path d="M39 25v47h27" fill="none" stroke="#59634F" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M41 42c8-2 14-7 18-15-10 1-16 6-18 15Z" fill="none" stroke="#B49A70" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="108" y="49" fill="#292B27" font-family="Georgia,serif" font-size="33" letter-spacing="1">luméra</text>
+  <text x="110" y="70" fill="#59634F" font-family="Arial,sans-serif" font-size="9" font-weight="600" letter-spacing="2.2">ESTÉTICA &amp; BEM-ESTAR</text>
+</svg>
