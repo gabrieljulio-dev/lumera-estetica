@@ -8,10 +8,10 @@ Projeto estático compatível com Pages: `index.html` está na raiz; CSS, JavaSc
 
 ## Verificações de publicação — 23/12/2026
 
-- HTTPS público respondeu 200; o build do Pages corresponde ao commit `fc5f23ea080b9e4032ab5fafdce5a7fa1176b4b0`.
+- HTTPS público respondeu 200. O conteúdo do site veio do checkpoint `fc5f23ea080b9e4032ab5fafdce5a7fa1176b4b0`; commits posteriores atualizam documentação e infraestrutura de teste sem alterar o site.
 - Playwright contra a URL publicada passou **28/28** em Chromium desktop e mobile. Cobriu conteúdo e CTA do hero, navegação/âncoras, menu, FAQ, 11 larguras, formulários, estado local, axe-core e console.
 - Verificação adicional nos dois perfis confirmou 10 imagens decodificadas, Manrope e Cormorant Garamond carregadas, zero âncoras quebradas, zero violações axe, zero erros de console e zero requisições de envio. Os formulários exibiram as confirmações demonstrativas sem transmissão.
-- A suíte foi ajustada para os rótulos e o conteúdo aprovados na versão 2.1; o teste de imagem aguarda `decode()` antes de avaliar. Critérios funcionais e de acessibilidade foram preservados.
+- A suíte foi ajustada para os rótulos e o conteúdo aprovados na versão 2.1; o teste de imagem aguarda `decode()` antes de avaliar. O servidor de QA mantém uma allowlist explícita para os arquivos atuais da marca, fontes e imagens, evitando 404 no runner local da nuvem. Critérios funcionais e de acessibilidade foram preservados.
 - Os formulários continuam demonstrativos; não preencher com dados pessoais reais. Não há backend nem agendamento.
 
 ## Testar em futuras atualizações
